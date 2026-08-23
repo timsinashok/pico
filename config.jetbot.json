@@ -1,0 +1,8 @@
+{
+  "camera":     {"backend": "csi", "width": 320, "height": 240, "fps": 21, "flip": 0},
+  "robot":      {"backend": "jetbot", "max_speed": 0.30, "turn_speed": 0.26},
+  "perception": {"detector": "yolo", "yolo_model": "yolov8n.pt", "min_free": 0.32},
+  "memory":     {"db_path": "data/pico.db", "same_place": 0.90, "recognised": 0.86},
+  "voice":      {"backend": "whisper", "model": "base.en", "llm_intent": false},
+  "tick_hz":    10.0
+}

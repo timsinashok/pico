@@ -1,0 +1,32 @@
+[project]
+name = "pico"
+version = "0.1.0"
+description = "A desk robot that remembers where it has been"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# Everything below is optional. Without it pico still runs end to end, using
+# the pure-numpy perception stack, a synthetic camera and a simulated chassis.
+camera = ["opencv-python>=4.8"]          # USB webcam / CSI capture
+detect = ["ultralytics>=8.3"]            # real object labels instead of colours
+embed  = ["torch>=2.0", "torchvision"]   # CNN place fingerprints
+voice  = ["faster-whisper>=1.0", "sounddevice>=0.4"]
+llm    = ["anthropic>=0.40"]             # fuzzy command parsing
+dev    = ["pytest>=8"]
+
+[project.scripts]
+pico = "pico.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pico*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# An unrelated logfire/opentelemetry mismatch in a global conda env can break
+# collection; blocking the plugin is harmless when it is not installed.
+addopts = "-p no:logfire"
